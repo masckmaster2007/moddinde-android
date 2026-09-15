@@ -67,6 +67,15 @@ jobs:
         OUT_PATH=${{github.workspace}}/geode-launcher-${{ matrix.config.lower }}-$SHORT_SHA.apk
         mv $APK_PATH $OUT_PATH
         echo "path=$OUT_PATH" >> $GITHUB_OUTPUT
+    - name: Publish development release
+      if: ${{ matrix.config.flavor == 'standard' && matrix.config.lower == 'release' }}
+      uses: softprops/action-gh-release@v2
+      with:
+        tag_name: dev-${{ github.sha }}
+        name: Development build ${{ github.sha }}
+        prerelease: true
+        files: ${{ steps.rename_apk_universal.outputs.path }}
+        generate_release_notes: false
 
     - name: Rename apk
       id: rename_apk

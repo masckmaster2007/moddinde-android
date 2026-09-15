@@ -854,6 +854,8 @@ fun AltMainScreen(
                         val nextLauncherUpdate by launchViewModel.nextLauncherUpdate.collectAsState()
                         if (nextLauncherUpdate != null) {
                             LauncherUpdateIndicator()
+                        } else {
+                            MotdIndicator()
                         }
 
                         GeodeUpdateIndicator(snackbarHostState) {

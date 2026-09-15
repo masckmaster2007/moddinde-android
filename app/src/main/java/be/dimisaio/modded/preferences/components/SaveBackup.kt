@@ -80,7 +80,7 @@ suspend fun getAccountBackupUrl(backupClient: OkHttpClient, details: UserDetails
             .build()
 
         val request = Request.Builder()
-            .url("https://www.boomlings.com/database/getAccountURL.php")
+            .url("https://gdps.dimisaio.be/database/getAccountURL.php")
             .addHeader("User-Agent", "")
             .post(body)
             .build()
