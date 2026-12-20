@@ -1,5 +1,4 @@
 import groovy.json.JsonSlurper
-import java.io.IOException
 import java.net.URI
 import java.security.MessageDigest
 import java.util.zip.ZipInputStream
@@ -16,7 +15,7 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-val currentGeodeVersion = "5.10.1"
+val currentGeodeVersion = "6.0.0"
 
 abstract class DownloadVersionMetadataTask : DefaultTask() {
     @get:Input
@@ -243,14 +242,18 @@ val fullDownloadTask = tasks.register<MergeGeodeFilesTask>("downloadGeodeFull") 
 }
 
 android {
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "be.dimisaio.modded"
-        minSdk = 23
-        targetSdk = 36
-        versionCode = 30
-        versionName = "1.8.0"
+        minSdk = 24
+        targetSdk = 37
+        versionCode = 32
+        versionName = "1.9.1"
 
         vectorDrawables {
             useSupportLibrary = true
@@ -331,7 +334,7 @@ android {
         }
     }
     namespace = "be.dimisaio.modded"
-    ndkVersion = "29.0.14206865"
+    ndkVersion = "30.0.16248370"
 }
 
 androidComponents {
@@ -348,28 +351,28 @@ androidComponents {
 }
 
 dependencies {
-    implementation (platform("androidx.compose:compose-bom:2026.08.00"))
-    implementation ("androidx.core:core-ktx:1.19.0")
+    implementation (platform("androidx.compose:compose-bom:2026.11.01"))
+    implementation ("androidx.core:core-ktx:1.19.1")
     implementation ("androidx.compose.ui:ui")
     implementation ("androidx.compose.material3:material3")
     implementation ("androidx.compose.ui:ui-tooling-preview")
-    implementation ("androidx.lifecycle:lifecycle-runtime-ktx:2.11.0")
-    implementation ("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0")
+    implementation ("androidx.lifecycle:lifecycle-runtime-ktx:2.11.1")
+    implementation ("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.1")
     implementation ("androidx.activity:activity-compose:1.13.0")
     implementation ("androidx.activity:activity-ktx:1.13.0")
     implementation ("androidx.appcompat:appcompat:1.8.0")
     implementation ("androidx.documentfile:documentfile:1.1.0")
 
     implementation ("com.squareup.okio:okio:3.18.2")
-    implementation ("com.squareup.okhttp3:okhttp:5.5.0")
-    implementation ("com.squareup.okhttp3:okhttp-coroutines:5.5.0")
+    implementation ("com.squareup.okhttp3:okhttp:5.5.1")
+    implementation ("com.squareup.okhttp3:okhttp-coroutines:5.5.1")
 
-    implementation ("org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0")
-    implementation ("org.jetbrains.kotlinx:kotlinx-serialization-json-okio:1.11.0")
+    implementation ("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
+    implementation ("org.jetbrains.kotlinx:kotlinx-serialization-json-okio:1.13.0")
     implementation ("org.jetbrains.kotlinx:kotlinx-datetime:0.8.0")
 
-    implementation ("com.mikepenz:multiplatform-markdown-renderer-android:0.45.0")
-    implementation ("com.mikepenz:multiplatform-markdown-renderer-m3:0.45.0")
+    implementation ("com.mikepenz:multiplatform-markdown-renderer-android:0.46.0")
+    implementation ("com.mikepenz:multiplatform-markdown-renderer-m3:0.46.0")
     implementation ("androidx.browser:browser:1.10.0")
     debugImplementation ("androidx.compose.ui:ui-tooling")
     coreLibraryDesugaring ("com.android.tools:desugar_jdk_libs:2.1.5")
